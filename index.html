@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#123037">
-<title>花溪漫步 · R41.5 公测版</title>
+<title>花溪漫步 · R41.5.1 公测版</title>
 <style>
 :root{--milk:#f5f4e7;--ink:#102c32;--line:#e2f6ee44;--sun:#ffcf75;--mint:#aef7db;color-scheme:dark;font:15px/1.5 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--milk);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}body,html{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#172f43}body{position:fixed;inset:0}button{color:inherit;cursor:pointer;border:0;outline-offset:4px;background:none;padding:0;font:inherit;touch-action:manipulation}button:focus-visible{outline:2px solid var(--sun)}
@@ -1303,6 +1303,18 @@ body.flying41 #hud #actions #seasonShortcut{display:none!important}
  #stats415TitleSlot .stats415Title{max-width:min(400px,60vw)}
  #stats415TitleSlot #stats415Prompt{max-height:34dvh;overflow:auto}
 }
+/* R41.5.1: prompt only after an explicit first click on Free Browse. */
+#stats415Prompt{position:fixed!important;inset:0!important;margin:auto!important;box-sizing:border-box;width:min(445px,calc(100vw - 28px));max-width:calc(100vw - 28px)!important;max-height:calc(100dvh - 24px);overflow:auto;background-color:#fbf0d9;color:#403a2e;padding:18px 16px!important;border:2px solid #8f7862!important;border-radius:7px 13px 8px 12px!important;box-shadow:1px 3px 0 #68573c77,inset 0 0 0 3px #fff6e2!important}
+#stats415Prompt::backdrop{background:#182b2ac7}
+#stats415Prompt #stats415PromptHeading{padding-right:39px;font-size:20px}
+#stats415Prompt #stats415PromptDescription{line-height:1.5}
+#stats415Prompt #stats415PromptClose{position:absolute;right:8px;top:8px;width:38px;min-height:38px;padding:0;font-size:21px}
+#stats415Prompt .stats415Buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#stats415Prompt .stats415Buttons button{min-height:46px;background:var(--grain415),#eee3c9;color:#38413a;border:1px solid #a7987e;font-weight:650;font-size:14px;white-space:nowrap}
+#stats415Prompt .stats415Buttons button:hover{background-color:#e0e7d3}
+#ride313 .stats415TitleHint{font-size:12px;color:#fff2d3;margin:8px 0 0;letter-spacing:0}
+@media(max-height:440px){#stats415Prompt{padding:12px 14px!important}#stats415Prompt #stats415PromptHeading{font-size:18px}#stats415Prompt #stats415PromptDescription{font-size:13px}#stats415Prompt .stats415Buttons{margin-top:8px}}
+@media(pointer:coarse) and (orientation:portrait){#hud #brand #edition{font-size:9px}}
 </style>
 </head><body>
 <canvas id="view" aria-label="贵州大学附属中学 3D 校园漫游，按 WASD 移动，拖动转向"></canvas>
@@ -1334,7 +1346,7 @@ body.flying41 #hud #actions #seasonShortcut{display:none!important}
   <div><b id="barLevel323"></b><button id="barComfort323" type="button" aria-label="减晕，关闭视角摇晃和扭曲" aria-pressed="false" title="减晕：关闭视角晃动和扭曲">减晕</button></div>
   <div id="barTimes323"><span id="barTime323speed" hidden></span><span id="barTime323jump" hidden></span><span id="barTime323stamina" hidden></span><span id="barTime323focus" hidden></span></div>
  </aside>
- <div id="brand"><svg id="seal" viewBox="0 0 48 54" fill="none" stroke="#f9f9e9" stroke-width="1.6" stroke-linejoin="round"><path d="M3 15 24 3l21 12v23L24 51 3 38Z"/><path d="m9 27 15-12 15 12H9m5 1v9m20-9v9M10 37h28m-15-9v9m3-9v9" stroke-width="2"/><path d="m24 8 5 4-5 4-5-4Z" fill="#fed37f" stroke="none"/><path d="m15 41 9 5 9-5" stroke="#fed37f"/></svg><div><div id="school">贵州大学附属中学</div><div class="subtitle">花溪漫步<i></i>西校区 · <span id="edition">R41.5 公测版</span></div></div></div>
+ <div id="brand"><svg id="seal" viewBox="0 0 48 54" fill="none" stroke="#f9f9e9" stroke-width="1.6" stroke-linejoin="round"><path d="M3 15 24 3l21 12v23L24 51 3 38Z"/><path d="m9 27 15-12 15 12H9m5 1v9m20-9v9M10 37h28m-15-9v9m3-9v9" stroke-width="2"/><path d="m24 8 5 4-5 4-5-4Z" fill="#fed37f" stroke="none"/><path d="m15 41 9 5 9-5" stroke="#fed37f"/></svg><div><div id="school">贵州大学附属中学</div><div class="subtitle">花溪漫步<i></i>西校区 · <span id="edition">R41.5.1 公测版</span></div></div></div>
  <nav id="nav41" aria-label="漫游手账快捷入口">
 <button type="button" data-nav41="map" aria-label="地图"><svg viewBox="0 0 28 28"><path d="M3 7l7-3 8 3 7-3v19l-7 3-8-3-7 3zM10 4v19m8-16v19"/><circle cx="18" cy="10" r="3.5"/></svg><span>地图</span></button>
 <button type="button" data-nav41="activity" aria-label="活动"><svg viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="19" rx="2"/><path d="M9 3v6m10-6v6M4 12h20m-14 5h3m3 0h3m-9 4h3"/></svg><span>活动</span></button>
@@ -1403,7 +1415,7 @@ body.flying41 #hud #actions #seasonShortcut{display:none!important}
 <div class="cnBottom"><div><button id="past">只看过去</button><button id="midpoint">左右对比</button><button id="present">只看现在</button></div>
 <span>拖动滑杆或按 ← →。按旧照推定配色，仅对比蓝顶教学楼外墙，并非历史实拍。</span></div>
 </section>
-<div id="ap333-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="toast" role="status"></div><aside id="stats415Prompt" hidden role="region" aria-label="可选游玩统计"><strong>愿意帮助改进花溪漫步吗？</strong><p>可选统计真实进校次数与可见游玩时长；Umami Cloud 会处理连接 IP、浏览器信息以估计会话。不会上传姓名、存档、具体行动或持久设备编号。可随时在设置撤回。<a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">隐私说明</a></p><div class="stats415Buttons"><button type="button" id="stats415PromptYes">同意统计</button><button type="button" id="stats415PromptNo">不同意 / 继续玩</button></div></aside><div id="overlay"><section id="panel" role="dialog" aria-modal="true" aria-label="漫游手册与四季">
+<div id="ap333-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="toast" role="status"></div><dialog id="stats415Prompt" hidden aria-labelledby="stats415PromptHeading" aria-describedby="stats415PromptDescription"><button type="button" id="stats415PromptClose" aria-label="关闭并跳过统计">×</button><strong id="stats415PromptHeading">愿意帮助改进花溪漫步吗？</strong><p id="stats415PromptDescription">统计是可选的，默认关闭。仅记录真实进校次数和可见游玩时长。Umami Cloud 会处理连接 IP、浏览器 User-Agent（浏览器信息）以估计会话，不是准确人数。不会上传姓名、存档、具体行动或持久设备编号。可随时在设置撤回。<a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">隐私说明</a></p><div class="stats415Buttons"><button type="button" id="stats415PromptYes">同意并开始</button><button type="button" id="stats415PromptNo" autofocus>跳过并开始</button></div></dialog><div id="overlay"><section id="panel" role="dialog" aria-modal="true" aria-label="漫游手册与四季">
 <header><div aria-label="漫游手册目录"><button class="tab" data-tab="mapPane" aria-label="漫游地图">地图</button><button class="tab" data-tab="activityPane" id="activityTab" aria-label="校园活动">活动</button><button class="tab" data-tab="album333Pane" type="button" aria-label="成就手册">成就</button><button class="tab" data-tab="season20Pane" aria-label="季节与相册">季节</button><button class="tab" data-tab="helpPane" aria-label="怎么玩">玩法</button><button class="tab" data-tab="sourcePane" aria-label="还原依据">资料</button><button class="tab" data-tab="wardrobePane">衣柜</button><button class="tab" data-tab="feedbackPane" aria-label="反馈建议">反馈</button></div><button id="closeBtn" class="btn icon" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header>
 <section id="album333Pane" class="sheet" aria-label="成就手册"></section>
 <section id="mapPane" class="sheet"><div id="atlasSwitch317" role="group" aria-label="选择地图"><button id="atlasCampus317" type="button" aria-pressed="true">校园地图</button><button id="atlasStreet317" type="button" aria-pressed="false">十字街地图</button><button type="button" id="atlasGzu361" hidden>贵大地图</button><button id="atlasTransit331" type="button" aria-pressed="false">接驳小地图</button></div><div id="mapWrap"><canvas id="map" width="920" height="1410" aria-label="校园平面示意图，可点选编号到达该处"></canvas></div><div id="campusInfo317"><div class="atlasKicker">HUAXI · 01</div><div class="heading">校园地图</div><p class="hint" id="campusGuide317">上北下南，橙色箭头是你。点编号或地名就能到达。</p><div id="spots"></div><h3 class="atlasTitle">路口与地标</h3><div class="bookmarks"><button id="nearGate">教学楼正门前</button><button id="westSide">教学楼西侧围墙</button><button id="nearDorm">宿舍入口前</button><button id="frontGate">附中南门外</button><button id="fork313">南门外岔路</button><button id="bus315Spot" type="button">南门外公交车</button><button id="ramp313">食堂与宿舍坡道</button><button id="nearAud20">报告厅玻璃门前</button><button id="nearScreen21">文化广场大屏前</button><button id="nearGinkgo21">银杏石板路 · 大楼梯下</button></div><span class="subline">依据两张卫星图绘制，位置与尺度为估算。仅供虚拟漫游。</span></div>
@@ -38436,7 +38448,7 @@ const stats415=(()=>{
  const visible=()=>document.visibilityState==='visible'&&!document.hidden&&(typeof document.hasFocus!=='function'||document.hasFocus());
  const by=id=>document.getElementById(id);
  let choice=null, released=false, entered=false, started=false, ready=false, loading=false, failed=false, script=null;
- let elapsed=0, previous=null, running=false, bound=false, attempted=false,promptSuppressed=false;
+ let elapsed=0, previous=null, running=false, bound=false, attempted=false,pendingStart=null;
  try{const saved=localStorage.getItem(STORAGE);if(saved==='allow'||saved==='deny')choice=saved}catch{}
  const allowed=()=>configured()&&choice==='allow'&&!privacy();
  const record=(name,seconds)=>{
@@ -38459,7 +38471,7 @@ const stats415=(()=>{
  function syncUI(){
   const box=by('stats415Prompt'),status=by('stats415Status'),on=by('stats415Allow'),off=by('stats415Deny');
   const eligible=configured(),overridden=privacy();
-  if(box){box.hidden=!(bound&&eligible&&!overridden&&choice===null&&!promptSuppressed);const detail=box.closest("details");if(detail)detail.hidden=box.hidden}
+  // The first-entry dialog is shown only by requestStart(), not by a render or focus event.
   if(on)on.disabled=!eligible||overridden||choice==='allow';
   if(off)off.disabled=!eligible||choice==='deny';
   if(status)status.textContent=!eligible?'统计未配置或非正式网页：关闭，不联网。':overridden?'浏览器隐私偏好已阻止统计。':choice==='allow'?(failed?'已同意，但统计服务暂不可用；不影响游戏。':'已同意，可随时关闭；进入校园后才开始。'):choice==='deny'?'已关闭，不发送统计。':'尚未选择，默认关闭。';
@@ -38518,17 +38530,39 @@ const stats415=(()=>{
  }
  function bindUI(){
   if(bound)return;bound=true;
-  const slot=by('stats415TitleSlot'),box=by('stats415Prompt');
-  if(slot&&box){const detail=document.createElement('details');detail.className='stats415Title';const summary=document.createElement('summary');summary.textContent='可选游玩统计 · 默认关闭，了解与选择';detail.append(summary,box);slot.append(detail)}
-  for(const id of ['stats415PromptYes','stats415Allow'])by(id)?.addEventListener('click',()=>setChoice('allow'));
-  for(const id of ['stats415PromptNo','stats415Deny'])by(id)?.addEventListener('click',()=>setChoice('deny'));
+  const box=by('stats415Prompt');
+  by('stats415PromptYes')?.addEventListener('click',()=>finishStart('allow'));
+  by('stats415PromptNo')?.addEventListener('click',()=>finishStart('deny'));
+  by('stats415PromptClose')?.addEventListener('click',()=>finishStart('deny'));
+  box?.addEventListener('cancel',e=>{e.preventDefault();finishStart('deny')});
+  box?.addEventListener('close',()=>{if(pendingStart)finishStart('deny')});
+  by('stats415Allow')?.addEventListener('click',()=>setChoice('allow'));
+  by('stats415Deny')?.addEventListener('click',()=>setChoice('deny'));
   document.addEventListener('visibilitychange',()=>{if(!visible())halt(true);syncUI()});
   window.addEventListener('blur',()=>halt(true));window.addEventListener('pagehide',()=>halt(true));
   window.addEventListener('focus',()=>{halt(false);syncUI()});
   window.addEventListener('storage',e=>{if(e.key===STORAGE||e.key===null){let v=e.newValue;if(e.key===null)try{v=localStorage.getItem(STORAGE)}catch{}setChoice(v==='allow'||v==='deny'?v:null,false)}});
   syncUI()
  }
- return {bindUI,beginRide(){promptSuppressed=true;syncUI()},release(){released=true;promptSuppressed=true;halt(false);syncUI()},home(){released=false;promptSuppressed=false;halt(true);syncUI()},step};
+ function requestStart(start){
+  if(pendingStart)return;
+  // Non-production/local files, privacy signals and previously chosen
+  // preferences never receive a first-entry prompt. No SDK until actual entry.
+  if(!configured()||privacy()||choice!==null){start();return}
+  const box=by('stats415Prompt');if(!box){start();return}
+  pendingStart=start;box.hidden=false;
+  try{if(typeof box.showModal==='function')box.showModal();else box.setAttribute('open','')}catch{box.setAttribute('open','')}
+  by('stats415PromptNo')?.focus()
+ }
+ function finishStart(next){
+  if(!pendingStart)return false;
+  const start=pendingStart;pendingStart=null;
+  // Closing/escaping is an explicit skip and persists as deny.
+  setChoice(next);const box=by('stats415Prompt');
+  if(box){try{if(box.open&&typeof box.close==='function')box.close();else box.removeAttribute('open')}catch{}box.hidden=true}
+  start();return true
+ }
+ return {bindUI,requestStart,dismiss:()=>finishStart('deny'),beginRide(){syncUI()},release(){released=true;halt(false);syncUI()},home(){released=false;halt(true);syncUI()},step};
 })();
 
 function tick(now){requestAnimationFrame(tick);const dt=Math.min(.16,(now-last)*.001)||.016;last=now;stats415.step(now,!!renderer&&!paused&&!popup&&!lensOpen&&!mobileUI415.open(),!indoors?phoneCampus327(p.x,p.z):['lobby','classroom','office','auditorium','dorm','canteen','gym333'].includes(indoors));tickQuality363(now);schoolWeek342.tick(dt,now);bodies336.release(paused||popup||document.hidden);tickBarEffects323(dt);tickToy324(dt,now);rain335.glassTick(now);teaWorld327(now);phoneUpdate325();phoneGuardTick327(now,dt);if(!paused&&!popup&&!document.hidden){if(lensOpen){draw();return}if(ah.active)arcadeTick(now);else if(indoors){roomStep(dt,now);if(typeof tickWeather21==='function')tickWeather21(now,dt)}else{animateWater(now);lifeTick(now);update(dt);if(!indoors){seasonTick20(now,dt);tickFlora21(now);if(typeof tickWeather21==='function')tickWeather21(now,dt);if(typeof tickRoutines21==='function')tickRoutines21(now,dt)}}}if(!document.hidden&&typeof tickEvents21==='function')tickEvents21(now,dt);if(!document.hidden){gesture333.tick(dt,now);companions342.tick(dt,now);}if(!paused&&!popup&&!document.hidden){mood336.tick(now);draw()}if(!document.hidden)universitySound21(now);plazaSoundTick21(now);syncMusic()}
@@ -39782,7 +39816,7 @@ function bootCampusRide(){
 #riLine{position:absolute;bottom:max(17px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(610px,91vw);box-sizing:border-box;text-align:center;background:#112b2ae8;padding:12px 15px;border-radius:9px;color:white;font-size:clamp(15px,3vw,20px)}
 #riBook{pointer-events:auto;position:absolute;width:min(540px,90vw);left:50%;top:50%;max-height:80vh;overflow:auto;box-sizing:border-box;transform:translate(-50%,-50%);background:#fff2d2;color:#2b4238;padding:clamp(20px,5vw,36px);border:5px double #be964e;border-radius:9px;box-shadow:0 0 0 100vmax #112b2a9c;line-height:1.6}#riBook h2{margin-top:0}#ride313 [hidden]{display:none!important}
 </style>
-<section class="riTitle" id="riTitle"><div><small>贵州大学附属中学 · R41.5 公测版</small><h1>花溪漫步</h1><p>顺着花石路，再回一次学校。</p><button id="riFree">自由浏览</button><button id="sw342Start" aria-describedby="sw41Notice">伪剧情 · 一周</button><p id="sw41Notice" hidden role="status">暂未开放</p><div class="orientation415"><button type="button" data-rotate415>横屏 / 全屏游玩</button><small id="rotateStatus415" role="status">建议开启自动旋转，横置手机体验更宽阔的校园。</small></div><div id="stats415TitleSlot"></div></div><a class="riQR" href="https://v.wjx.cn/vm/r6r58An.aspx" target="_blank" rel="noopener noreferrer"><span>反馈建议</span></a></section>
+<section class="riTitle" id="riTitle"><div><small>贵州大学附属中学 · R41.5.1 公测版</small><h1>花溪漫步</h1><p>顺着花石路，再回一次学校。</p><button id="riFree">自由浏览</button><button id="sw342Start" aria-describedby="sw41Notice">伪剧情 · 一周</button><p id="sw41Notice" hidden role="status">暂未开放</p><div class="orientation415"><button type="button" data-rotate415>横屏 / 全屏游玩</button><small id="rotateStatus415" role="status">建议开启自动旋转，横置手机体验更宽阔的校园。</small></div><p class="stats415TitleHint">首次进入时可选择是否参与游玩统计，默认关闭。</p></div><a class="riQR" href="https://v.wjx.cn/vm/r6r58An.aspx" target="_blank" rel="noopener noreferrer"><span>反馈建议</span></a></section>
 <section id="riCab" hidden><div class="riMark">花石路 · 后排</div><button id="riSkip">跳过乘车</button><button id="riPick">拿起小书</button><button id="riGet" hidden>下车</button><div id="riLine" aria-live="polite"></div><article id="riBook" hidden><h2>花溪漫步 · 随车小册</h2><p>这里是贵大附中西校区校园漫游。南门进校后，右边是篮球场，往前走是文化广场；沿银杏石板路能到操场。</p><p><b>电脑：</b>WASD 行走、鼠标转头，E 互动，M 打开地图。<br><b>手机：</b>用屏幕摇杆和按钮探索。</p><p>不必按顺序打卡。想去食堂、进教室看一眼，或者在喷泉边站一会儿，都可以。</p><button id="riClose">合上小书</button></article></section>`;
  const by=q=>ui.querySelector(q),title=by('#riTitle'),cab=by('#riCab'),book=by('#riBook'),pick=by('#riPick'),get=by('#riGet'),line=by('#riLine'),skip=by('#riSkip');
  const rig=buildCabin314();
@@ -39834,10 +39868,10 @@ function bootCampusRide(){
  const drop=()=>{if(state==='done')return;state='done';scene.remove(rig.car);camera.near=forwardClip;camera.updateProjectionMatrix();document.removeEventListener('keydown',rideGuard,true);ui.remove();Object.assign(p,{x:frontAt(-1.9,16)[0],z:frontAt(-1.9,16)[1],pitch:0});const to=frontAt(-1.9,-8);p.yaw=p.heading=Math.atan2(p.x-to[0],p.z-to[1]);p.y=groundY(p.x,p.z);p.walk=0;current=-1;paused=false;clearKeys();update(.016);dirty=true;stats415.release();toast('沿左侧闸机步行进校。',2700);};
  by('#sw342Start').onclick=()=>{by('#sw41Notice').hidden=false;by('#sw41Notice').textContent='暂未开放'};
  schoolWeek342.home=()=>{state='title';paused=true;stats415.home();if(!rig.car.parent)scene.add(rig.car);rig.car.visible=false;document.body.append(ui);title.hidden=false;cab.hidden=true;cab.style.display='';document.addEventListener('keydown',rideGuard,true);requestAnimationFrame(onward)};
- by('#riFree').onclick=()=>{stats415.beginRide();state='ride';camera.near=.045;camera.updateProjectionMatrix();title.hidden=true;cab.hidden=false;clearKeys();};
+ by('#riFree').onclick=()=>stats415.requestStart(()=>{stats415.beginRide();state='ride';camera.near=.045;camera.updateProjectionMatrix();title.hidden=true;cab.hidden=false;clearKeys();});
  pick.onclick=()=>{taken=true;book.hidden=false;by('#riClose').focus();};
  by('#riClose').onclick=()=>{book.hidden=true;pick.textContent=taken?'翻看小书':'拿起小书';pick.focus();};
- skip.onclick=drop;get.onclick=drop;function rideGuard(e){if(e.key==='Escape'&&!book.hidden){by('#riClose').click();e.preventDefault();e.stopImmediatePropagation();return}if(/^(Key|Digit|Arrow)/.test(e.code)||e.code==='Escape'){e.stopImmediatePropagation();}}document.addEventListener('keydown',rideGuard,true);
+ skip.onclick=drop;get.onclick=drop;function rideGuard(e){if(e.key==='Escape'&&stats415.dismiss()){e.preventDefault();e.stopImmediatePropagation();return}if(e.key==='Escape'&&!book.hidden){by('#riClose').click();e.preventDefault();e.stopImmediatePropagation();return}if(/^(Key|Digit|Arrow)/.test(e.code)||e.code==='Escape'){e.stopImmediatePropagation();}}document.addEventListener('keydown',rideGuard,true);
  const onward=now=>{
   if(state==='done')return;const dt=previous&&!document.hidden?Math.min(3,(now-previous)/1000):0;previous=now;
   if(state==='title'){
