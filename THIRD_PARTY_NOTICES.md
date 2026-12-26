@@ -82,3 +82,6 @@ THE SOFTWARE.
 
 ## 可选外部统计服务
 Umami Cloud 官方跟踪器不随本包复制或内置。仅在网站 ID 已配置、正式网页、玩家明确同意且实际到达校园后动态加载官方 `https://cloud.umami.is/script.js`；未启用时没有其网络请求。收集使用官方 Cloud 网关 `https://gateway.umami.is`，不指定虚构区域域名；EU 账户数据区域适用于分析数据存储，不保证所有处理均在欧盟。参见 [官方跟踪器接口](https://docs.umami.is/docs/tracker-functions) 与 [Umami 隐私政策](https://umami.is/privacy)。使用该服务不改变本项目尚未授予整体开源许可的状态。
+
+## 独立累计次数后台
+Cloudflare Workers / D1 不随包复制或内置；公开游戏仅在正式生产页面、正式 HTTPS 地址已配置、总次数开关允许且不受浏览器隐私信号阻止、真实进校时尝试发送一次 bodyless POST。后台只保留累计整数，不处理用于识别访客的应用数据。Cloudflare 基础设施可能处理正常网络连接 IP 等元数据。官方 [Cloudflare 隐私说明](https://www.cloudflare.com/privacypolicy/)。
